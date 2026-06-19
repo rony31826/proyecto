@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tabla - Diario (solo lectura)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">Tabla del Diario</a>
+      <div class="d-flex gap-2 align-items-center">
+        <span id="userInfo" class="badge bg-light text-dark"></span>
+        <input type="month" id="monthPicker" class="form-control form-control-sm" style="width:160px;">
+        <button class="btn btn-outline-light btn-sm" onclick="window.location.href='/'"><i class="fas fa-home"></i> Dashboard</button>
+        <button class="btn btn-outline-light btn-sm" onclick="window.location.href='/fill.html'"><i class="fas fa-edit"></i> Rellenar</button>
+        <button id="backupJsonBtn" class="btn btn-success btn-sm"><i class="fas fa-download"></i> Backup JSON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="table-responsive shadow-sm">
+      <table id="mainTable" class="table table-bordered table-hover align-middle mb-0">
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="toast" class="toast position-fixed bottom-0 end-0 m-3"></div>
+
+  <script type="module" src="/js/tableView.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

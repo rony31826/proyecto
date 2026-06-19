@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Ingresos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.4/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <header class="navbar no-print">
+        <div class="nav-title">📊 Dashboard de Ingresos</div>
+        <div class="nav-actions">
+            <span id="userInfo" class="user-badge"></span>
+            <input type="month" id="monthPicker" class="input-month">
+            <button class="btn btn-outline-light btn-sm" onclick="window.location.href='/fill.html'"><i class="fas fa-edit"></i> Rellenar</button>
+            <button class="btn btn-outline-light btn-sm" onclick="window.location.href='/table.html'"><i class="fas fa-table"></i> Ver tabla</button>
+            <button class="btn btn-success btn-sm" onclick="window.exportJSON()"><i class="fas fa-file-download"></i> JSON</button>
+            <button class="btn btn-info btn-sm" onclick="window.exportToExcel()"><i class="fas fa-file-excel"></i> Excel</button>
+            <button class="btn btn-danger btn-sm" onclick="window.exportToPDF()"><i class="fas fa-file-pdf"></i> PDF</button>
+            <button class="btn btn-secondary btn-sm" onclick="window.print()"><i class="fas fa-print"></i> Imprimir</button>
+            <button class="btn btn-warning btn-sm" onclick="window.deleteMonth()"><i class="fas fa-trash"></i> Eliminar</button>
+            <button class="btn btn-dark btn-sm" onclick="window.logout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+        </div>
+    </header>
+
+    <!-- DASHBOARD SECTION -->
+    <main class="container">
+        <section class="dashboard-section no-print">
+            <div class="card-metric green">
+                <h5>Producción ST1</h5>
+                <h2 id="dash-prod-st1">S/ 0.00</h2>
+            </div>
+            <div class="card-metric blue">
+                <h5>Producción ST2</h5>
+                <h2 id="dash-prod-st2">S/ 0.00</h2>
+            </div>
+            <div class="card-metric orange">
+                <h5>Total Efectivo</h5>
+                <h2 id="dash-total-cash">S/ 0.00</h2>
+            </div>
+            <div class="card-metric orange">
+                <h5>Total Yape</h5>
+                <h2 id="dash-total-yape">S/ 0.00</h2>
+            </div>
+            <div class="card-metric purple">
+                <h5>Total General Mes</h5>
+                <h2 id="dash-total-general">S/ 0.00</h2>
+            </div>
+        </section>
+
+        <!-- DYNAMIC TABLE (oculto en dashboard, solo en vista de tabla) -->
+        <div class="table-container" style="display:none;">
+            <table id="mainTable">
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Usar type=module para importaciones -->
+    <script type="module" src="js/app.js"></script>
+    <script>
+        // Función global para logout
+        async function logout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login.html';
+        }
+        window.logout = logout;
+    </script>
+</body>
+</html>
